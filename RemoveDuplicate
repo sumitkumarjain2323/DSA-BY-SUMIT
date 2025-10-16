@@ -1,0 +1,18 @@
+function RemoveDuplicate(arr) {
+  arr.sort((a, b) => a - b);
+  let n = arr.length;
+  let newarr = [];
+  let index = 0;
+
+  for (let i = 0; i < n; i++) {
+    if (i === 0 || arr[i] !== arr[i - 1]) {
+      newarr[index] = arr[i];
+      index++;
+    }
+  }
+
+  return newarr;
+}
+
+const arr = [10, 30, 35, 50, 15, 30, 35, 40, 50];
+console.log(RemoveDuplicate(arr)); //  [10, 15, 30, 35, 40, 50]
